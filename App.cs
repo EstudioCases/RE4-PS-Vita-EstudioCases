@@ -17,8 +17,8 @@ using Forms = System.Windows.Forms;
 [assembly:AssemblyTitle("Estudio Cases · RE4 para PS Vita")]
 [assembly:AssemblyCompany("Estudio Cases")]
 [assembly:AssemblyProduct("Estudio Cases · Instalador para PS Vita")]
-[assembly:AssemblyVersion("1.0.0.0")]
-[assembly:AssemblyFileVersion("1.0.0.0")]
+[assembly:AssemblyVersion("1.1.0.0")]
+[assembly:AssemblyFileVersion("1.1.0.0")]
 
 namespace EstudioCases
 {
@@ -58,7 +58,16 @@ namespace EstudioCases
                 logo.StreamSource=s; logo.DecodePixelWidth=160; logo.EndInit(); logo.Freeze();
             }
             Get<Image>("Logo").Source=logo;
-            Get<Image>("Forest").Source=Landscape.Draw();
+            var cover=new BitmapImage();
+            using(var s=Resource("EC.Portada"))
+            {
+                cover.BeginInit();
+                cover.CacheOption=BitmapCacheOption.OnLoad;
+                cover.StreamSource=s;
+                cover.EndInit();
+                cover.Freeze();
+            }
+            Get<Image>("Cover").Source=cover;
             foreach(string k in new[]{"D1","D2"})
             {
                 B(k).Click+=delegate
@@ -126,10 +135,12 @@ namespace EstudioCases
                     var line=Text("F"+(k+1));
                     line.Text=Install.Regions[region]+"   ·   "+Path.GetFileName(path);
                     line.ToolTip=path;
-                    line.Foreground=ColorOf("DEC296");
+                    line.Foreground=ColorOf("EBD09B");
+                    Get<Image>("Disc"+(k+1)).Visibility=Visibility.Hidden;
+                    Get<System.Windows.Shapes.Path>("Selected"+(k+1)).Visibility=Visibility.Visible;
                 }
                 if(iso.All(f=>f!=null) && id[0]!=id[1]) { Text("DiscNote").Text="Las regiones no coinciden."; Warn("Los dos discos deben ser de la misma región."); }
-                else if(iso.All(f=>f!=null)) Text("DiscNote").Text="Pareja detectada   ·   "+id[0]+"   ·   Las dos imágenes se verificarán antes de descargar.";
+                else if(iso.All(f=>f!=null)) Text("DiscNote").Text="Discos reconocidos   ·   "+id[0]+"   ·   Se verificarán antes de la descarga.";
                 else Text("DiscNote").Text="Se ha reconocido un disco. Añade el que falta para continuar.";
             }
             catch(Exception e){Warn(e.Message);}
@@ -168,8 +179,8 @@ namespace EstudioCases
             Warn("");
             for(int i=0;i<3;i++)
             {
-                Text("S"+i).Foreground=ColorOf(i==page?"E4BD82":"A7A99D");
-                Get<Border>("L"+i).Background=ColorOf(i<=page?"D7AE72":"434740");
+                Text("S"+i).Foreground=ColorOf(i==page?"F0CE93":"C9C1B1");
+                Get<Border>("L"+i).Background=ColorOf(i<=page?"D7AE72":"695F50");
                 Get<StackPanel>("P"+i).Visibility=i==page?Visibility.Visible:Visibility.Collapsed;
             }
             Text("Heading").Text=new[]{"Tu copia original","¿Qué quieres instalar?","Preparando la edición"}[page];
@@ -184,7 +195,7 @@ namespace EstudioCases
         {
             Text("Step").Text=message;
             Text("Pct").Text=n+" %";
-            Get<Border>("Fill").Width=n*5.63;
+            Get<Border>("Fill").Width=516.0*n/100;
         }
         void Cancel()
         {

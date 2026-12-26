@@ -1,6 +1,10 @@
-# Instalador 1.0.0 · Notas técnicas
+# Instalador 1.1.0 · Notas técnicas
 
 El objetivo es producir la misma edición identificada como `RE4GC0001` para las tres regiones compatibles de GameCube. La aplicación de base es la adaptación de Catchuru Preto 1.0.2, compilación `7c3ad2fe`. La versión del instalador es independiente de la versión del port.
+
+## Portada del instalador
+
+La interfaz utiliza el logotipo PNG de Estudio Cases, la imagen panorámica de su edición de PS4 y el rótulo del port de Vita. La composición se incluye en el EXE. La portada se muestra también sin conexión y no cambia la presentación del juego.
 
 ## Qué se obtiene de cada fuente
 
@@ -18,7 +22,7 @@ Las fuentes usan C# 5 y WPF con .NET Framework 4.8 de 64 bits. Desde la raíz de
 .\build.ps1
 ```
 
-El resultado se guarda en `dist\EstudioCases-RE4-Vita.exe`. Se necesitan los parches de la misma publicación para generar los archivos del usuario. Los dos módulos ARM se incluyen en `vpk`. Puedes [recompilarlos por separado con VitaSDK](../arm/README.md).
+El resultado se guarda en `dist\EstudioCases-RE4-Vita.exe`. La versión 1.1.0 reutiliza los [cinco parches publicados con 1.0.0](https://github.com/EstudioCases/RE4-PS-Vita-EstudioCases/releases/tag/v1.0.0). El instalador sigue utilizando sus mismas huellas SHA-256. Los dos módulos ARM se incluyen en `vpk`. Puedes [recompilarlos por separado con VitaSDK](../arm/README.md).
 
 El EXE publicado no tiene firma Authenticode. Comprueba su SHA-256 con `Get-FileHash` y compáralo con `SHA256SUMS.txt` en la publicación. Los resultados de compilar el instalador en otro equipo pueden tener una huella diferente por los metadatos de compilación.
 

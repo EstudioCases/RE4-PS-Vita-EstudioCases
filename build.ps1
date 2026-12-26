@@ -13,7 +13,7 @@ try {
         '/r:System.Drawing.dll', '/r:System.IO.Compression.dll', '/r:System.Windows.Forms.dll',
         '/r:System.Xaml.dll', "/r:$framework\WPF\WindowsBase.dll",
         "/r:$framework\WPF\PresentationFramework.dll", "/r:$framework\WPF\PresentationCore.dll",
-        '/resource:vpk\estudio.png,EC.Logo', '/resource:vpk\menu.ec,EC.Menu', '/resource:vpk\botones.ec,EC.Botones',
+        '/resource:assets\portada.png,EC.Portada', '/resource:vpk\estudio.png,EC.Logo', '/resource:vpk\menu.ec,EC.Menu', '/resource:vpk\botones.ec,EC.Botones',
         '/resource:assets\files.txt,files.txt','/resource:assets\patches.txt,patches.txt',
         '/resource:assets\discs.txt,discs.txt','/resource:assets\main.xaml,main.xaml',
         '*.cs','vpk\*.cs'

@@ -2,9 +2,11 @@
 
 **Doblaje en castellano en las cinemáticas, la radio y durante la partida.** Elige las voces de los ganados, activa o desactiva los subtítulos y juega con el esquema de mando que prefieras.
 
-**[Descargar el instalador para Windows x64](https://github.com/EstudioCases/RE4-PS-Vita-EstudioCases/releases/latest/download/EstudioCases-RE4-Vita.exe)** · [Versión y parches](https://github.com/EstudioCases/RE4-PS-Vita-EstudioCases/releases/latest) · [Guía técnica](docs/tecnica.md)
+**[Descargar el instalador para Windows x64](https://github.com/EstudioCases/RE4-PS-Vita-EstudioCases/releases/latest/download/EstudioCases-RE4-Vita.exe)** · [Instalador 1.1.0](https://github.com/EstudioCases/RE4-PS-Vita-EstudioCases/releases/tag/v1.1.0) · [Parches sin conexión](https://github.com/EstudioCases/RE4-PS-Vita-EstudioCases/releases/tag/v1.0.0) · [Guía técnica](docs/tecnica.md)
 
 ![Instalador de Estudio Cases con selección de los dos discos de GameCube](docs/instalador.png)
+
+**¿Ya tienes la versión anterior?** El instalador 1.1.0 estrena una portada panorámica y marca cada disco al reconocerlo. Los datos y el VPK son idénticos a los de la versión 1.0.0. Puedes conservar los parches descargados y seguir jugando sin reinstalar nada en la Vita.
 
 ## Antes de empezar
 
@@ -26,7 +28,7 @@ Usa Windows 10 u 11 de 64 bits con .NET Framework 4.8. Para la instalación comp
 2. Selecciona o arrastra los dos discos, en cualquier orden. Confirma que utilizas tu propia copia y pulsa **Continuar**.
 3. En una instalación nueva deja marcadas **Datos y doblaje** y **Aplicación VPK**. Elige una carpeta del PC. Los archivos se guardan en `RE4 - Estudio Cases`.
 4. Si quieres copiarlo directamente a la consola, sigue el apartado USB. Si prefieres hacerlo después, pulsa **Generar archivos**.
-5. Espera al mensaje de verificación. El programa solo descarga los parches necesarios de esta publicación. Tus discos se leen en local y no se envían a ningún servidor.
+5. Espera al mensaje de verificación. El programa descarga desde GitHub los parches que necesite. Tus discos se leen en local y no se envían a ningún servidor.
 
 | Selección | Descarga máxima | Resultado |
 | --- | ---: | --- |
@@ -61,7 +63,7 @@ En el perfil PS3, **□** sirve para actuar y disparar, **×** para correr y rec
 
 ## Descarga interrumpida o instalación sin conexión
 
-Vuelve a elegir la misma carpeta para reutilizar los archivos verificados y reanudar las descargas compatibles. También puedes obtener los parches de la [publicación](https://github.com/EstudioCases/RE4-PS-Vita-EstudioCases/releases/latest) y colocarlos junto al EXE. Para una instalación completa son los cuatro archivos `.ecp` y `Castellano.ecvoz`. Para generar solo la aplicación basta con `Aplicacion.ecp` y ambos discos.
+Vuelve a elegir la misma carpeta para reutilizar los archivos verificados y reanudar las descargas compatibles. También puedes obtener los [parches de la versión 1.0.0](https://github.com/EstudioCases/RE4-PS-Vita-EstudioCases/releases/tag/v1.0.0) y colocarlos junto al EXE. Para una instalación completa son los cuatro archivos `.ecp` y `Castellano.ecvoz`. Para generar solo la aplicación basta con `Aplicacion.ecp` y ambos discos.
 
 ## Créditos y uso
 
